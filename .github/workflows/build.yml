@@ -8,8 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: List files
-        run: ls -la
+      - name: Unzip uploaded zip
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
+          if [ ! -f package.json ]; then
+            d=$(dirname "$(find . -name package.json -not -path './node_modules/*' | head -1)")
+            cp -r "$d"/. .
+          fi
+          ls -la
       - uses: actions/setup-node@v4
         with:
           node-version: 20
